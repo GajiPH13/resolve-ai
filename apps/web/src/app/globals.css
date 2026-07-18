@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+a {
+  color: #3157c8;
+}
+.shell {
+  width: min(100% - 2rem, 32rem);
+  margin: 5rem auto;
+}
+.card {
+  background: white;
+  color: #172033;
+  border: 1px solid #dfe4ee;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 1rem 3rem #1f2b4d12;
+}
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #aab4c5;
+  border-radius: 0.5rem;
+  background: white;
+  color: #172033;
+}
+button {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #3157c8;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.secondary {
+  background: #e8ecf5;
+  color: #172033;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.error {
+  color: #a51d2d;
+}
+.success {
+  color: #167044;
+}
+.muted {
+  color: #5d687b;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #0d1320;
+    color: #e9edf5;
+  }
+}

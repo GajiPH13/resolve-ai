@@ -1,0 +1,61 @@
+import { expect, test, type Page } from '@playwright/test';
+
+type MailpitList = { messages: { ID: string; To: { Address: string }[] }[] };
+type MailpitMessage = { Text: string; HTML: string };
+
+async function waitForMail(page: Page, email: string): Promise<string> {
+  await expect
+    .poll(
+      async () => {
+        const response = await page.request.get('http://localhost:8025/api/v1/messages');
+        const data = (await response.json()) as MailpitList;
+        return data.messages.some((message) =>
+          message.To.some((recipient) => recipient.Address === email),
+        );
+      },
+      { timeout: 15_000 },
+    )
+    .toBe(true);
+  const list = (await (
+    await page.request.get('http://localhost:8025/api/v1/messages')
+  ).json()) as MailpitList;
+  const message = list.messages.find((item) =>
+    item.To.some((recipient) => recipient.Address === email),
+  );
+  if (!message) throw new Error('Expected authentication email');
+  const detail = (await (
+    await page.request.get(`http://localhost:8025/api/v1/message/${message.ID}`)
+  ).json()) as MailpitMessage;
+  const match = /https?:\/\/[^\s<"]+/.exec(`${detail.Text}\n${detail.HTML}`);
+  if (!match) throw new Error('Authentication email did not contain a link');
+  return match[0].replaceAll('&amp;', '&');
+}
+
+test('registers, verifies, signs in, protects the profile, and signs out', async ({ page }) => {
+  const email = `playwright-${String(Date.now())}@example.test`;
+  const password = 'Playwright-password-2026!';
+  await page.goto('/register', { waitUntil: 'domcontentloaded' });
+  await page.getByLabel('Name').fill('Playwright User');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByLabel('Confirm password').fill(password);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page.getByRole('status')).toContainText('verification email');
+  await page.goto(await waitForMail(page, email));
+  await expect(page.getByRole('heading', { name: 'Email verified' })).toBeVisible();
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(/\/security$/);
+  await expect(page.getByRole('heading', { name: 'Security' })).toBeVisible();
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.goto('/security');
+  await expect(page).toHaveURL(/\/login\?next=%2Fsecurity$/);
+});
+
+test('does not accept unsafe post-login redirects', async ({ page }) => {
+  await page.goto('/login?next=https%3A%2F%2Fevil.example');
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expect(page).toHaveURL(/localhost:3000\/login/);
+});

@@ -1,0 +1,24 @@
+# Local development
+
+## Prerequisites
+
+- Node.js 24
+- pnpm 10 through Corepack
+- Docker with Compose
+
+Copy `.env.example` to `.env`. Generate `BETTER_AUTH_SECRET` with at least 32 random characters. Local values are examples only and must never be reused in production.
+
+```text
+corepack enable
+pnpm install
+pnpm infra:up
+pnpm dev
+```
+
+Web runs on port 3000, API on 3001, worker on 3002, MongoDB on 27017, Redis on 6379, SMTP on 1025, and Mailpit UI on 8025.
+
+Register through `/register`, open the verification message in Mailpit, then sign in. Configure Google with a Web OAuth client whose callback is `http://localhost:3000/api/auth/callback/google`. Use Resend in deployed environments by setting `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, and a verified `EMAIL_FROM`.
+
+Run `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, and `pnpm build` before completing relevant work. `pnpm infra:down` stops local dependencies without deleting volumes.
+
+Playwright expects the web and API applications plus Docker dependencies to already be running.

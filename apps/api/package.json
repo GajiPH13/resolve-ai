@@ -1,0 +1,41 @@
+{
+  "name": "@resolveai/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts --passWithNoTests"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.3",
+    "@nestjs/core": "^11.1.3",
+    "@nestjs/platform-express": "^11.1.3",
+    "@resolveai/config": "workspace:*",
+    "@resolveai/contracts": "workspace:*",
+    "@resolveai/database": "workspace:*",
+    "@resolveai/redis": "workspace:*",
+    "better-auth": "^1.3.4",
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.3",
+    "reflect-metadata": "^0.2.2",
+    "resend": "^4.6.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.7",
+    "@resolveai/eslint-config": "workspace:*",
+    "@resolveai/typescript-config": "workspace:*",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.13",
+    "@types/nodemailer": "^6.4.17",
+    "eslint": "^9.30.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,54 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports: [27017:27017]
+      redis:
+        image: redis:8-alpine
+        ports: [6379:6379]
+      mailpit:
+        image: axllent/mailpit:v1.27
+        ports: [1025:1025, 8025:8025]
+    env:
+      NODE_ENV: test
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      NEXT_PUBLIC_WEB_URL: http://localhost:3000
+      API_PORT: 3001
+      WORKER_PORT: 3002
+      WEB_URL: http://localhost:3000
+      CORS_ORIGIN: http://localhost:3000
+      MONGODB_URI: mongodb://localhost:27017/resolveai-test
+      MONGODB_DB_NAME: resolveai-test
+      REDIS_URL: redis://localhost:6379
+      BETTER_AUTH_URL: http://localhost:3000/api/auth
+      BETTER_AUTH_SECRET: ci-only-secret-that-is-not-used-outside-tests
+      EMAIL_PROVIDER: mailpit
+      SMTP_HOST: localhost
+      SMTP_PORT: 1025
+      EMAIL_FROM: ResolveAI CI <no-reply@localhost>
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10.13.1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:integration
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @resolveai/api start &
+      - run: pnpm --filter @resolveai/web start &
+      - run: pnpm test:e2e
