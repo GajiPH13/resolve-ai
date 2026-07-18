@@ -22,3 +22,7 @@ Register through `/register`, open the verification message in Mailpit, then sig
 Run `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, and `pnpm build` before completing relevant work. `pnpm infra:down` stops local dependencies without deleting volumes.
 
 Playwright expects the web and API applications plus Docker dependencies to already be running.
+
+After signing in, open `/organizations` to create a workspace. Run `pnpm --filter @resolveai/api db:indexes` explicitly when provisioning a database; indexes are not created implicitly during application startup.
+
+Open an organization's **Tickets** link to create a ticket, view the tenant inbox, add public replies or internal notes, and update its status. Customer memberships see only tickets they created; support users and administrators see the organization inbox according to API permissions.

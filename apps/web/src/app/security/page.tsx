@@ -74,6 +74,7 @@ export default function Security() {
       <section className="card stack">
         <h1>Security</h1>
         <p>Signed in as {session.user.email}</p>
+        <a href="/organizations">Organizations</a>
         <h2>Change password</h2>
         <form className="stack" onSubmit={changePassword}>
           <label>

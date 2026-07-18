@@ -1,4 +1,4 @@
-const allowed = new Set(['/', '/security']);
+const allowed = new Set(['/', '/security', '/organizations']);
 export function safeRedirect(value: string | null | undefined): string {
   if (!value) return '/security';
   try {

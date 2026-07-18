@@ -35,13 +35,39 @@ label {
   gap: 0.4rem;
   font-weight: 600;
 }
-input {
+input,
+textarea,
+select {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid #aab4c5;
   border-radius: 0.5rem;
   background: white;
   color: #172033;
+}
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+.shell.wide {
+  width: min(100% - 2rem, 54rem);
+}
+.ticket-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.ticket-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #dfe4ee;
+  padding-bottom: 0.75rem;
+}
+.message {
+  border-left: 0.25rem solid #aab4c5;
+  padding: 0.25rem 1rem;
 }
 button {
   padding: 0.75rem 1rem;
