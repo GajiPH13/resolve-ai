@@ -61,6 +61,18 @@ test('registers, verifies, signs in, protects the profile, and signs out', async
   const organizationUrl = page.url();
   const organizationId = /\/org\/([^/]+)\//.exec(organizationUrl)?.[1];
   if (!organizationId) throw new Error('Expected organization identifier');
+  await page.goto(`/org/${organizationId}/knowledge`);
+  await page.getByLabel('Title').fill('Playwright refund policy');
+  await page.getByLabel('PDF or text file').setInputFiles({
+    name: 'refund-policy.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Refunds are available within 30 days.'),
+  });
+  await page.getByRole('button', { name: 'Upload', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('queued');
+  await expect(page.getByText(/Playwright refund policy/)).toBeVisible();
+  await page.getByRole('button', { name: 'Deactivate' }).click();
+  await expect(page.getByText(/inactive/)).toBeVisible();
   await page.goto(`/org/${organizationId}/tickets`);
   await page.getByLabel('Subject').fill('Cannot access billing');
   await page.getByLabel('Description').fill('The billing page returns an unexpected error.');

@@ -91,3 +91,32 @@ export const ticketEventSchema = z.object({
   createdAt: z.iso.datetime(),
 });
 export type TicketEvent = z.infer<typeof ticketEventSchema>;
+
+export const knowledgeStatusSchema = z.enum(['queued', 'processing', 'ready', 'failed']);
+export const knowledgeDocumentSchema = z.object({
+  id: z.uuid(),
+  organizationId: z.uuid(),
+  title: z.string(),
+  category: z.string().nullable(),
+  accessScope: z.enum(['support', 'administrators']),
+  status: knowledgeStatusSchema,
+  active: z.boolean(),
+  deletedAt: z.iso.datetime().nullable(),
+  currentVersion: z.number().int().positive(),
+  originalFilename: z.string(),
+  mediaType: z.enum(['text/plain', 'application/pdf']),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});
+export type KnowledgeDocument = z.infer<typeof knowledgeDocumentSchema>;
+
+export const knowledgeCitationSchema = z.object({
+  documentId: z.uuid(),
+  versionId: z.uuid(),
+  chunkId: z.uuid(),
+  title: z.string(),
+  page: z.number().int().positive().nullable(),
+  text: z.string(),
+  score: z.number(),
+});
+export type KnowledgeCitation = z.infer<typeof knowledgeCitationSchema>;

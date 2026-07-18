@@ -16,7 +16,12 @@
     "@resolveai/config": "workspace:*",
     "@resolveai/contracts": "workspace:*",
     "@resolveai/database": "workspace:*",
-    "@resolveai/redis": "workspace:*"
+    "@resolveai/redis": "workspace:*",
+    "bullmq": "^5.80.8",
+    "mongodb": "^6.21.0",
+    "openai": "^6.48.0",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@resolveai/eslint-config": "workspace:*",

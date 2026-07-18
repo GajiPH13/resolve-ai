@@ -26,3 +26,13 @@ Playwright expects the web and API applications plus Docker dependencies to alre
 After signing in, open `/organizations` to create a workspace. Run `pnpm --filter @resolveai/api db:indexes` explicitly when provisioning a database; indexes are not created implicitly during application startup.
 
 Open an organization's **Tickets** link to create a ticket, view the tenant inbox, add public replies or internal notes, and update its status. Customer memberships see only tickets they created; support users and administrators see the organization inbox according to API permissions.
+
+## Knowledge base
+
+Set `OPENAI_API_KEY` for extraction and retrieval. The embedding model and dimensions must match the Atlas index. Provision knowledge indexes explicitly; they never run at startup:
+
+```text
+pnpm --filter @resolveai/api db:knowledge-indexes
+```
+
+Redis must be available for the BullMQ worker. Open `/org/<organization-id>/knowledge` to upload and manage documents or inspect test-retrieval citations. Administrators manage documents; support roles can retrieve permitted support-scoped sources. Provider failures are intentionally exposed only as generic processing failures, and logs must not include document content or credentials.

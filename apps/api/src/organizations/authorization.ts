@@ -11,7 +11,10 @@ export type Permission =
   | 'tickets.respond'
   | 'tickets.note'
   | 'tickets.update'
-  | 'tickets.assign';
+  | 'tickets.assign'
+  | 'knowledge.read'
+  | 'knowledge.manage'
+  | 'knowledge.retrieve';
 const ROLE_PERMISSIONS: Readonly<Record<OrganizationRole, readonly Permission[]>> = {
   customer: ['organization.read', 'tickets.create', 'tickets.read.own'],
   support_agent: [
@@ -22,6 +25,8 @@ const ROLE_PERMISSIONS: Readonly<Record<OrganizationRole, readonly Permission[]>
     'tickets.respond',
     'tickets.note',
     'tickets.update',
+    'knowledge.read',
+    'knowledge.retrieve',
   ],
   team_lead: [
     'organization.read',
@@ -32,6 +37,8 @@ const ROLE_PERMISSIONS: Readonly<Record<OrganizationRole, readonly Permission[]>
     'tickets.note',
     'tickets.update',
     'tickets.assign',
+    'knowledge.read',
+    'knowledge.retrieve',
   ],
   organization_admin: [
     'organization.read',
@@ -45,6 +52,9 @@ const ROLE_PERMISSIONS: Readonly<Record<OrganizationRole, readonly Permission[]>
     'tickets.note',
     'tickets.update',
     'tickets.assign',
+    'knowledge.read',
+    'knowledge.manage',
+    'knowledge.retrieve',
   ],
 };
 

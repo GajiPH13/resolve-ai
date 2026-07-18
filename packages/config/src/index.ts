@@ -9,6 +9,10 @@ const commonServerSchema = z.object({
   MONGODB_URI: z.string().min(1),
   MONGODB_DB_NAME: z.string().min(1).default('resolveai'),
   REDIS_URL: z.string().min(1),
+  OPENAI_API_KEY: optionalCredential,
+  OPENAI_EMBEDDING_MODEL: z.string().min(1).default('text-embedding-3-small'),
+  OPENAI_EMBEDDING_DIMENSIONS: z.coerce.number().int().min(1).max(4096).default(1536),
+  KNOWLEDGE_QUEUE_NAME: z.string().min(1).default('knowledge-processing'),
 });
 
 export const apiEnvironmentSchema = commonServerSchema
